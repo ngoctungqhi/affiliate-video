@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+*.log
+.DS_Store
+docs/SKILL.md
+README.md

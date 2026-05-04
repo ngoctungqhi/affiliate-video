@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  affiliate-video:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: affiliate-video
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      # Persist SQLite database outside the container
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
+      - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GOOGLE_CLIENT_EMAIL=${GOOGLE_CLIENT_EMAIL}
+      - GOOGLE_PRIVATE_KEY=${GOOGLE_PRIVATE_KEY}
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
